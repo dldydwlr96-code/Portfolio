@@ -614,7 +614,7 @@ const ORDER=['salesforce','mobis','hitech','solventum','neogen','samsung'];
 const FRAMED=new Set(['samsung']); /* small source photos: shown framed on the ground instead of full bleed */
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const featured=id=>ORDER.includes(id);
-const src=(id,i)=>`img/${id}-${String(i+1).padStart(2,'0')}.jpg`;
+const src=(id,i)=>`${id}-${String(i+1).padStart(2,'0')}.jpg`;
 
 const FONTS={
  grotesk:{d:'"Inter Tight","Noto Sans KR",system-ui,sans-serif',b:'"Inter Tight","Noto Sans KR",system-ui,sans-serif',wd:700,t:'-0.035em'},
@@ -642,7 +642,7 @@ const isMobile=()=>innerWidth<=760;
 const K=(k,txt,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-k="${k}">${esc(txt)}</${tag}>`;
 
 /* ---------- render ---------- */
-const logoHtml=(p,scale)=>{const f=LOGO[p.id];if(!f)return `<span class="lg"><span class="tx">${esc(p.co)}</span></span>`;const h=Math.round(Math.min(34,Math.max(15,40/Math.sqrt(LOGO_AR[f]||3)))*scale);return `<span class="lg"><img src="img/logos/${f}.png" alt="${esc(p.co)}" style="height:${h}px"></span>`};
+const logoHtml=(p,scale)=>{const f=LOGO[p.id];if(!f)return `<span class="lg"><span class="tx">${esc(p.co)}</span></span>`;const h=Math.round(Math.min(34,Math.max(15,40/Math.sqrt(LOGO_AR[f]||3)))*scale);return `<span class="lg"><img src="${f}.png" alt="${esc(p.co)}" style="height:${h}px"></span>`};
 const META=[['period','Period'],['studio','Studio'],['place','Location'],['area','Area'],['scale','Scale'],['team','Team'],['role','Role'],['with','Partner']];
 function overviewHtml(p){
   const rows=META.map(([f,l])=>{const v=f==='studio'?STUDIO[p.studio]:p[f];return v?`<div class="tr"><dt>${l}</dt>${K(`p.${p.id}.${f}`,v,'dd')}</div>`:''}).filter(Boolean);
@@ -746,7 +746,7 @@ const Morph=(()=>{
   const hero=$('.hero'),stage=$('#mStage'),intro=$('#mIntro'),arcEl=$('#mArc'),logo=$('#mIntro .mk'),hintEl=$('#mScroll');
   if(!hero||!stage)return null;
   const list=[...P].sort((a,b)=>b.start-a.start),N=list.length;
-  stage.innerHTML=list.map(p=>`<button class="m-card" type="button" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="m-in"><span class="m-f"><img src="img/${p.id}-thumb.jpg" alt="" draggable="false" decoding="async"></span><span class="m-b"><i>View</i><b>${esc(p.name)}</b></span></span></button>`).join('');
+  stage.innerHTML=list.map(p=>`<button class="m-card" type="button" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="m-in"><span class="m-f"><img src="${p.id}-thumb.jpg" alt="" draggable="false" decoding="async"></span><span class="m-b"><i>View</i><b>${esc(p.name)}</b></span></span></button>`).join('');
   const cards=$$('.m-card',stage),lerp=(a,b,t)=>a+(b-a)*t;
   const scatter=cards.map(()=>({x:(Math.random()-.5)*1500,y:(Math.random()-.5)*1000,r:(Math.random()-.5)*180,s:.6,o:0}));
   const st=scatter.map(o=>({...o,vx:0,vy:0,vr:0,vs:0,vo:0}));
@@ -907,7 +907,7 @@ const CF=(()=>{
   function size(){width=cards[0]?cards[0].offsetWidth:0;frame.style.perspective=(width*PERS).toFixed(0)+'px';paint()}
   function render(f){
     list=arch.filter(p=>f==='all'||p.studio===f);count=list.length;
-    stage.innerHTML=list.map((p,i)=>`<div class="cf-card" style="--ar:${p.tar||1.5}" data-id="${p.id}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${count}"><img src="img/${p.id}-thumb.jpg" alt="" draggable="false" decoding="async"><span class="cnt">${p.imgs.length} photos</span></div>`).join('');
+    stage.innerHTML=list.map((p,i)=>`<div class="cf-card" style="--ar:${p.tar||1.5}" data-id="${p.id}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${count}"><img src="${p.id}-thumb.jpg" alt="" draggable="false" decoding="async"><span class="cnt">${p.imgs.length} photos</span></div>`).join('');
     cards=$$('.cf-card',stage);pos=target=0;sel=-1;size();caption(0);
     $('#aCount').textContent=`${count} projects`;
   }
